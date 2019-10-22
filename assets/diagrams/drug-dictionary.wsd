@@ -1,0 +1,70 @@
+@startuml
+
+enum AudienceType{
+  Patient
+  HealthProfessional
+}
+
+class Definition {
+  html : string
+  text : string
+}
+
+enum RelatedResourceType {
+  DrugSummary
+  Summary
+  External
+}
+
+interface RelatedResource {
+  Type: RelatedResourceType
+  Text: string
+}
+
+class LinkResource {
+  Type: RelatedResourceType
+  Url: Url
+  Text: string
+}
+RelatedResource <|-- LinkResource
+
+class GlossaryResource <<??>> {
+  Type: RelatedResourceType
+  id: int
+  dictionary: string
+  audience: string
+  '' This should be from our mapping rules.
+  prettyUrlName: string
+  text: string
+}
+RelatedResource <|-- GlossaryResource
+
+
+enum TermAliasType {
+  USBrandName,
+  ForeignBrandName,
+  ... TODO ...
+}
+
+class TermAlias {
+  type: TermAliasType
+  name: string
+}
+
+class DrugTerm {
+  Id: long
+  NCIConceptId: string[]
+  TermName : string
+  prettyUrlName: string
+  Alias: TermAlias[]
+  Definition : Definition
+  RelatedResources : RelatedResource[]
+}
+
+RelatedResource <-left- DrugTerm
+Definition <-left- DrugTerm
+TermAlias <-left- DrugTerm 
+
+
+
+@enduml
