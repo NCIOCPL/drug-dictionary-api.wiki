@@ -41,9 +41,21 @@ RelatedResource <|-- GlossaryResource
 
 
 enum TermAliasType {
-  USBrandName,
+  CodeName,
+  ObsoleteName,
+  Abbreviation,
+  INDCode,
+  NSCNumber,
   ForeignBrandName,
-  ... TODO ...
+  Synonym,
+  CASRegistryName,
+  Subtype,
+  Spanish,
+  LexicalVariant,
+  ChemicalStructureName,
+  CommonYsage,
+  Acronym,
+  USBrandName
 }
 
 class TermAlias {
