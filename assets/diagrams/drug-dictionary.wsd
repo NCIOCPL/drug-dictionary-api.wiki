@@ -55,7 +55,9 @@ enum TermAliasType {
   ChemicalStructureName,
   CommonYsage,
   Acronym,
-  USBrandName
+  USBrandName,
+  Broader,
+  RelatedString
 }
 
 class TermAlias {
