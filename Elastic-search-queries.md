@@ -21,3 +21,20 @@ use expand type
 , "_source": [ "e_term_name", is_term_name, expand_name, "e_definition","e_pretty_url_name"]
 }
 ```
+
+# 2. auto complete
+use autocomplete type
+## Contain
+```
+{
+"query": {
+    "bool":{
+    "must": {  "match": {"autocomplete_name._autocomplete": "nanob"}},
+    "must_not": {   "prefix": {"autocomplete_name": "nanob"}}
+  }
+}
+,"sort": ["autocomplete_name"]
+, "_source": ["autocomplete_name", "a_term_id"]
+, "size": 10
+}
+```
