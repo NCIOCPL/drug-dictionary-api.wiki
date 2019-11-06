@@ -7,18 +7,17 @@ use expand type
     "query": {
         "term": { "first_letter": "m"}
     }
-,"sort": ["term_name"]
+,"sort": ["expand_name"]
 , "size": 9999
-, "_source": [ "term_name", "definition","pretty_url_name"]
-
+, "_source": [ "e_term_name", is_term_name, expand_name, "e_definition","e_pretty_url_name"]
 }
 
 {
     "query": {
         "term": { "first_letter": "#"}
     }
-,"sort": ["term_name"]
+,"sort": ["expand_name"]
 , "size": 9999
-, "_source": [ "term_name", "definition","pretty_url_name"]
+, "_source": [ "e_term_name", is_term_name, expand_name, "e_definition","e_pretty_url_name"]
 }
 ```
