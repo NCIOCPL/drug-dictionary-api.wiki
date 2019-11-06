@@ -63,3 +63,38 @@ API needs to make two separate queries in this order:
 , "size": 10
 }
 ```
+
+# 3. search
+## Begin with
+```
+{
+"query": {
+    "bool": {
+      "should":[
+     {"prefix": {"term_name": "interleukin"}},
+     {"prefix": {"alias.name": "interleukin"}}
+      ]
+    }
+  }
+,"sort":["term_name"]
+, "_source": [ "term_name", "alias",  "definition","pretty_url_name", related_resources]
+, "size": 9999
+}
+```
+## Contain
+```
+{
+"query": {
+
+    "bool": {
+      "should":[
+     {"match": {"term_name._contain": "interleukin"}},
+     {"match": {"alias._contain": "interleukin"}}
+      ]
+    }
+  }
+,"sort":["term_name"]
+, "_source": [ "term_name", "alias",  "definition","pretty_url_name", related_resources]
+, "size": 9999
+}
+```
