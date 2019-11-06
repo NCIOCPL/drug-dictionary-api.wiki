@@ -1,4 +1,7 @@
 # 1. a-z expand
+
+use expand type
+
 ```
 {
     "query": {
