@@ -89,7 +89,7 @@ API needs to make two separate queries in this order:
     "bool": {
       "should":[
      {"match": {"term_name._contain": "interleukin"}},
-     {"match": {"alias._contain": "interleukin"}}
+     {"match": {"alias.name._contain": "interleukin"}}
       ]
     }
   }
