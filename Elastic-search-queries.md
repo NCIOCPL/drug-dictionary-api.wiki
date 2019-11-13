@@ -9,7 +9,7 @@ use expand type
     }
 ,"sort": ["expand_name"]
 , "size": 9999
-, "_source": [ "e_term_name", is_term_name, expand_name, "e_definition","e_pretty_url_name"]
+, "_source":  [ "e_term_name", "is_term_name", "expand_name", "e_definition","e_pretty_url_name"]
 }
 
 {
@@ -18,7 +18,7 @@ use expand type
     }
 ,"sort": ["expand_name"]
 , "size": 9999
-, "_source": [ "e_term_name", is_term_name, expand_name, "e_definition","e_pretty_url_name"]
+, "_source":  [ "e_term_name", "is_term_name", "expand_name", "e_definition","e_pretty_url_name"]
 }
 ```
 
