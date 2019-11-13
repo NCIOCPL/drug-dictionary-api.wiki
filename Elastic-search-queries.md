@@ -45,7 +45,6 @@ API needs to make two separate queries in this order:
 "query": {
   "prefix": {"autocomplete_name": "mono"}
   }
-}
 ,"sort": ["autocomplete_name"]
 , "_source": ["autocomplete_name", "a_term_id"]
 , "size": 10
