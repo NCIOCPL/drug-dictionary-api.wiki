@@ -1,4 +1,7 @@
 See https://github.com/NCIOCPL/glossary-api/wiki/Requirements-for-Dictionary-Search for general search requirements.
+*currently Drug's auto-complete's contain only return results for drug whose term name contains the input, and alias is not being searched. Example, "nanob"
+* Search contain, returns both begin with and contain sort by term name.
+* Auto-complete begin with returns both begin with and contain, begin with results is sorted before contain results.
 
 Drug Dictionary Specific Requirements:
 * A-Z listing shows Drugs whose term names begin with that letter, as well as alias for US Brand Name in the list.
