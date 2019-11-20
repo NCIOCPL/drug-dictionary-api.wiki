@@ -98,7 +98,7 @@ API needs to make two separate queries in this order:
 }
 ```
 
-## GET
+# 4. GET
 ```
 GET /drugv1/terms/37860
 ```
