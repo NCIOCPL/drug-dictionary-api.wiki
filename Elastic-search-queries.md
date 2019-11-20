@@ -97,3 +97,8 @@ API needs to make two separate queries in this order:
 , "size": 9999
 }
 ```
+
+## GET
+```
+GET /drugv1/terms/37860
+```
