@@ -2,6 +2,7 @@
 
 use expand type
 
+When expanding a letter, use the form:
 ```
 {
     "query": {
@@ -11,7 +12,10 @@ use expand type
 , "size": 9999
 , "_source":  [ "e_term_name", "is_term_name", "expand_name", "e_definition","e_pretty_url_name"]
 }
+```
 
+When expanding for the '#' character, use the form:
+```
 {
     "query": {
         "term": { "first_letter": "#"}
