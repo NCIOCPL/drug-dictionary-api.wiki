@@ -114,3 +114,13 @@ Get http request
 ```
 /drugv1/terms/_search?size=19999&pretty
 ``` 
+
+# 6. Get Count
+Gets the total number of glossary terms matching the criteria, substituting
+1. `{dictionary}`, the name of the desired dictionary.
+2. `{language}`, the two digit language code.
+3. `{audience}`, either "patient" or "healthprofessional".
+
+```
+Query goes here.
+```
