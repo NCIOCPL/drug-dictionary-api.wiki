@@ -108,11 +108,9 @@ GET /drugv1/terms/37860
 ```
 
 # 5. getAll
-index setting  "max_result_window" needs to be set to 20000
-
 Get http request
 ```
-/drugv1/terms/_search?size=19999&pretty
+/drugv1/terms/_search?size=9999&pretty
 ``` 
 
 # 6. Get Count
@@ -121,6 +119,7 @@ Gets the total number of glossary terms matching the criteria, substituting
 2. `{language}`, the two digit language code.
 3. `{audience}`, either "patient" or "healthprofessional".
 
+This uses _count API instead of _search API 
 ```
-Query goes here.
+drugv1/terms/_count
 ```
