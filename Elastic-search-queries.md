@@ -106,3 +106,10 @@ API needs to make two separate queries in this order:
 ```
 GET /drugv1/terms/37860
 ```
+
+# 5. getAll
+index setting  "max_result_window" needs to be set to 20000
+Get http request
+```
+/drugv1/terms/_search?size=19999&pretty
+``` 
