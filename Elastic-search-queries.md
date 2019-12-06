@@ -82,7 +82,7 @@ if first query returns < 10 results, the second query's result is appended after
     }
   }
 ,"sort":["term_name"]
-, "_source": [ "term_name", "alias",  "definition","pretty_url_name", related_resources]
+, "_source": [ "term_name", "alias",  "definition","pretty_url_name", "related_resources"]
 , "size": 9999
 }
 ```
@@ -99,7 +99,7 @@ if first query returns < 10 results, the second query's result is appended after
     }
   }
 ,"sort":["term_name"]
-, "_source": [ "term_name", "alias",  "definition","pretty_url_name", related_resources]
+, "_source": [ "term_name", "alias",  "definition","pretty_url_name", "related_resources"]
 , "size": 9999
 }
 ```
