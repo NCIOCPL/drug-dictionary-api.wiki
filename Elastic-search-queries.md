@@ -44,6 +44,8 @@ use autocomplete type
 ```
 ## Begin with
 API needs to make two separate queries in this order:
+if first query returns >= 10 results, the second query is not needed.
+if first query returns < 10 results, the second query's result is appended after first query's result. 
 ```
 {
 "query": {
