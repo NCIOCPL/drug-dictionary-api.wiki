@@ -49,7 +49,7 @@ if first query returns < 10 results, the second query's result is appended after
 ```
 {
 "query": {
-  "prefix": {"autocomplete_name": "mono"}
+  "prefix": {"autocomplete_name": "nanob"}
   }
 ,"sort": ["autocomplete_name"]
 , "_source": ["autocomplete_name", "a_term_id"]
