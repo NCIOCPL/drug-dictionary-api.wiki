@@ -104,7 +104,7 @@ if first query returns < 10 results, the second query's result is appended after
 }
 ```
 
-# 4. GET
+# 4. Get (specific match)
 ```
 GET /drugv1/terms/37860
 ```
