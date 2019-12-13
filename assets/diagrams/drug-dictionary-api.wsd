@@ -1,0 +1,51 @@
+@startuml
+
+class DrugTerm {
+
+}
+
+class ResultsMetadata {
+    TotalResults: int
+    From: int
+}
+
+class MetaLink {
+    '' What was this request
+    Self: URL
+}
+
+class DrugResults {
+    Meta: ResultsMetadata
+    Results: DrugTerm[]
+    Links: MetaLink
+}
+
+
+class TermController {
+
+    '' GET /drug-dictionary/v1/term/{audience}/{language}/{id}?requestedFields=TermName,Pronunciation,Definition
+    getById(audience, language, id, requestedFields=['TermName', 'Pronounciation', 'Definition']) : DrugTerm
+}
+
+class TermsController {
+
+    '' GET /drug-dictionary/v1/terms/{audience}/{language}?size=0&from=0&requestedFields=TermName,Pronunciation,Definition
+    getAll(audience, language, size=0, from=0, requestedFields=['TermName', 'Pronounciation', 'Definition']) : DrugResults
+
+    '' GET /drug-dictionary/v1/terms/search/{audience}/{language}/{query}?matchType=begins&size=0&from=0&requestedFields=TermName,Pronunciation,Definition
+    search(audience, language, query, matchType=begins, size=0, from=0, requestedFields=['TermName']) : DrugResults
+
+    '' GET /drug-dictionary/v1/terms/expand/{audience}/{language}/{character}?size=0&from=0&requestedFields=TermName,Pronunciation,Definition
+    expand(audience, language, character, size=0, from=0, requestedFields=['TermName']) : DrugResults
+
+    '' GET /drug-dictionary/v1/terms/count/{audience}/{language}
+    getCount(audience, language): int
+
+}
+
+class AutosuggestController {
+    '' /drug-dictionary/v1/Autosuggest/{audience}/{language}/{query}
+    getSuggestions(audience, language, query)
+}
+
+@enduml
