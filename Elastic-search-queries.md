@@ -26,8 +26,8 @@ When expanding for the '#' character, use the form:
 }
 ```
 
-# 2. auto complete
-use autocomplete type
+# 2. auto suggest
+use autosuggest type
 ## Contain
 ```
 {
