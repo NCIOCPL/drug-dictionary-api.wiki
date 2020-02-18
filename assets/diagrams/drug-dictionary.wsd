@@ -12,28 +12,29 @@ class DrugInfoSummaryLink {
   Text: string
 }
 
-enum TermAliasType {
-  CodeName,
-  ObsoleteName,
-  Abbreviation,
-  INDCode,
-  NSCNumber,
-  ForeignBrandName,
-  Synonym,
-  CASRegistryName,
-  Subtype,
-  Spanish,
-  LexicalVariant,
-  ChemicalStructureName,
-  CommonYsage,
-  Acronym,
-  USBrandName,
-  Broader,
+enum TermNameType {
+  CodeName
+  ObsoleteName
+  Abbreviation
+  INDCode
+  NSCNumber
+  ForeignBrandName
+  Synonym
+  CASRegistryName
+  Subtype
+  Spanish
+  LexicalVariant
+  ChemicalStructureName
+  CommonYsage
+  Acronym
+  USBrandName
+  Broader
   RelatedString
+  PreferredName
 }
 
 class TermAlias {
-  type: TermAliasType
+  type: TermNameType
   name: string
 }
 
@@ -44,15 +45,16 @@ enum DrugResourceType {
 
 interface IDrugResource {
   TermId: long
-  TermName: string
+  Name: string
+  FirstLetter: char
   TermType: DrugTermType
+  TermNameType: TermNameType
 }
 
 '' This is for an autosuggest term or
 '' a US Brand name in expand.
 class DrugAlias {
-  AliasType: TermAliasType
-  OwnerName: string
+  PreferredName: string
 }
 IDrugResource <|-down- DrugAlias
 
