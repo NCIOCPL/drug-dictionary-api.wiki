@@ -61,7 +61,7 @@ IDrugResource <|-down- DrugAlias
 '' This is the full term.
 class DrugTerm {  
   PrettyUrlName: string
-  Alias: TermAlias[]
+  Aliases: TermAlias[]
   Definition : Definition
   DrugInfoSummaryLink: DrugInfoSummaryLink
   NCIConceptId: string
