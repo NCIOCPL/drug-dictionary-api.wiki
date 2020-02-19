@@ -65,7 +65,7 @@ class DrugTerm {
   Definition : Definition
   DrugInfoSummaryLink: DrugInfoSummaryLink
   NCIConceptId: string
-  NCIContentName: string
+  NCIConceptName: string
 }
 IDrugResource <|-down- DrugTerm
 
