@@ -6,6 +6,8 @@
 
 Interface defining the common elements of a resource within the Drug Dictionary Elasticsearch/API. This covers the full terms as well as aliases because the user interface mixes the display of these two different things. (e.g. Expand shows the definitions of Full Terms, but also US Brand Names with a note that it is another name for the Generic name. Both link to the full definition)
 
+>**_Indexing note:_** The Elasticsearch ID (`_id`) should be `TermId` in the case of a DrugTerm, and in the case of the DrugAliase, `TermId_<NUMBER>`, where NUMBER is some unique number within the collection of aliases for the DrugTerm. (The position of the alias in the array of aliases would be a good solution...)
+
 | Field Name    | Type          | Description                   |
 | ------------- | ------------- | ----------------------------- |
 | TermId        | long          | The CDR ID of the full term for a DrugTerm, or the full term this alias represents |
@@ -31,7 +33,5 @@ This is not a full term record, but just an alias for a full term and is used in
 | Field Name    | Type          | Description                   |
 | ------------- | ------------- | ----------------------------- |
 | PreferredName | string        | The name of the full term that this alias represents. (Used to display Other name for...)      |
-
->**_Indexing note:_** The Elasticsearch ID (`_id`) should be `TermId` in the case of a DrugTerm, and in the case of the DrugAliase, `TermId_<NUMBER>`, where NUMBER is some unique number within the collection of aliases for the DrugTerm. (The position of the alias in the array of aliases would be a good solution...)
 
 
