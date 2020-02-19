@@ -2,8 +2,6 @@
 
 [[/images/diagrams/drug-dictionary.png|Object Relationships]]
 
-The `DrugAlias` type is used in "Expand" and "Autocomplete" searches in order to include the preferred name for a drug when an alias appears in the list.  e.g. When expanding 'G', the name "Gadavist" (an alias) will be accompanied by the text "(Other name for gadobutrol)".  So an instance of `DrugAlias` will contain the alias value in its `Name` property (Gadavist) and the `PreferredName` will have the canonical name (gadobutrol).
-
 ### IDrugResource
 
 Interface defining the common elements of a resource within the Drug Dictionary Elasticsearch/API. This covers the full terms as well as aliases because the user interface mixes the display of these two different things. (e.g. Expand shows the definitions of Full Terms, but also US Brand Names with a note that it is another name for the Generic name. Both link to the full definition)
@@ -28,7 +26,8 @@ An actual drug definition and what should be displayed on a View Definition page
 | NCIConceptName      | string              | The NCI Thesarus concpet name for this term |
 
 ### DrugAlias
-This is not a full term record, but just an alias for a full term. **Implements all the properties of IDrugResource.**
+This is not a full term record, but just an alias for a full term and is used in "Expand" and "Autocomplete" searches in order to include the preferred name for a drug when an alias appears in the list.  e.g. When expanding 'G', the name "Gadavist" (an alias) will be accompanied by the text "(Other name for gadobutrol)".  So an instance of `DrugAlias` will contain the alias value in its `Name` property (Gadavist) and the `PreferredName` will have the canonical name (gadobutrol). **Implements all the properties of IDrugResource.**
+
 | Field Name    | Type          | Description                   |
 | ------------- | ------------- | ----------------------------- |
 | PreferredName | string        | The name of the full term that this alias represents. (Used to display Other name for...)      |
