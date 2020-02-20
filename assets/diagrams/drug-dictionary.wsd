@@ -54,12 +54,22 @@ interface IDrugResource {
 '' This is for an autosuggest term or
 '' a US Brand name in expand.
 class DrugAlias {
+  TermId: long
+  Name: string
+  FirstLetter: char
+  TermType: DrugTermType
+  TermNameType: TermNameType  
   PreferredName: string
 }
 IDrugResource <|-down- DrugAlias
 
 '' This is the full term.
-class DrugTerm {  
+class DrugTerm {
+  TermId: long
+  Name: string
+  FirstLetter: char
+  TermType: DrugTermType
+  TermNameType: TermNameType  
   PrettyUrlName: string
   Aliases: TermAlias[]
   Definition : Definition
