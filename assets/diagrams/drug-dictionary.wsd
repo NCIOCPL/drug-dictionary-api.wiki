@@ -39,7 +39,7 @@ class TermAlias {
 }
 
 enum DrugResourceType {
-  Alias
+  DrugAlias
   DrugTerm
 }
 
@@ -47,7 +47,7 @@ interface IDrugResource {
   TermId: long
   Name: string
   FirstLetter: char
-  TermType: DrugResourceType
+  Type: DrugResourceType
   TermNameType: TermNameType
 }
 
@@ -57,7 +57,7 @@ class DrugAlias {
   TermId: long
   Name: string
   FirstLetter: char
-  TermType: DrugTermType
+  Type: DrugResourceType
   TermNameType: TermNameType  
   PreferredName: string
 }
@@ -68,7 +68,7 @@ class DrugTerm {
   TermId: long
   Name: string
   FirstLetter: char
-  TermType: DrugTermType
+  Type: DrugResourceType
   TermNameType: TermNameType  
   PrettyUrlName: string
   Aliases: TermAlias[]

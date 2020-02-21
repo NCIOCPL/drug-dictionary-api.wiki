@@ -21,7 +21,7 @@ The following conventions
 | TermId        | long          | The CDR ID of the full term for a DrugTerm, or the full term this alias represents <br><br> **SOURCE:** `/Term/@id` - Strip leading "CDR0*" and convert to long |
 | Name          | string        | The name of this resource as it should be displayed on the listing pages <br><br> **SOURCE:** `/Term/PreferredName` for DrugTerm and `./OtherName/OtherTermName` for DrugAlias |
 | FirstLetter   | char          | The first letter of the term as would be used by the expand endpoint <br><br> **SOURCE:** The first letter (a-z) of the value used for Name, or `#` if it is not a letter |
-| TermType      | DrugTermType  | The type of this resource. <br><br> **SOURCE:** `FullTerm` if DrugTerm, or `Alias` if DrugAlias |
+| Type      | DrugResourceType  | The type of this resource. <br><br> **SOURCE:** `DrugTerm` if DrugTerm, or `DrugAlias` if DrugAlias |
 | TermNameType  | TermNameType  | The type of name for this resource. <br><br> **SOURCE:** `PreferredName` for DrugTerm; `./OtherName/OtherNameType` with spaces removed for DrugAlias. Acceptable values can be seen above in the TermNameType enumeration. |
 | PrettyUrlName | string        | The url fragment used in the full defintion URL of `/def/<PrettyUrlName>`. <br><br> **SOURCE:** `/Term/PreferredName` and processed using [Pretty Url Generation Rules](#pretty-url-generation-rules) |
 
