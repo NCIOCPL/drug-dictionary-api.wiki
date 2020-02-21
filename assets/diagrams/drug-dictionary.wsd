@@ -38,16 +38,16 @@ class TermAlias {
   Name: string
 }
 
-enum DrugTermType {
+enum DrugResourceType {
   Alias
-  FullTerm  
+  DrugTerm
 }
 
 interface IDrugResource {
   TermId: long
   Name: string
   FirstLetter: char
-  TermType: DrugTermType
+  TermType: DrugResourceType
   TermNameType: TermNameType
 }
 
