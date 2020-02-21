@@ -38,8 +38,8 @@ class TermAlias {
   Name: string
 }
 
-enum DrugResourceType {
-  Alias,
+enum DrugTermType {
+  Alias
   FullTerm  
 }
 
