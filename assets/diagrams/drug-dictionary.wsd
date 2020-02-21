@@ -49,6 +49,7 @@ interface IDrugResource {
   FirstLetter: char
   Type: DrugResourceType
   TermNameType: TermNameType
+  PrettyUrlName: string
 }
 
 '' This is for an autosuggest term or
@@ -59,6 +60,7 @@ class DrugAlias {
   FirstLetter: char
   Type: DrugResourceType
   TermNameType: TermNameType  
+  PrettyUrlName: string
   PreferredName: string
 }
 IDrugResource <|-down- DrugAlias
