@@ -29,8 +29,8 @@ The following conventions
 An actual drug definition and what should be displayed on a View Definition page. **Implements all the properties of IDrugResource.**
 | Field Name          | Type                | Description                   |
 | ------------------- | ------------------- | ----------------------------- |
-| Aliases             | TermAlias[]         | An array of the aliases (synonyms) for this term <br><br> **SOURCE:** A separate record for each `/Term/OtherName` record mapping to: <br> Alias.Type - `./OtherName/OtherNameType` with spaces removed. Acceptable values can be seen above in the TermNameType enumeration. <br> Alias.Name - `./OtherName/OtherTermName`|
-| Definition          | Definition          | The definition of the term. <br><br/> **SOURCE:** Definition.Html - `/Term/Definition/DefinitionText` transformed to HTML <br> Definition.Text - `/Term/Definition/DefinitionText` with markup stripped |
+| Aliases             | TermAlias[]         | An array of the aliases (synonyms) for this term <br><br> **SOURCE:** A separate record for each `/Term/OtherName` record mapping to: <ul><li> Alias.Type - `./OtherName/OtherNameType` with spaces removed. Acceptable values can be seen above in the TermNameType enumeration. <li> Alias.Name - `./OtherName/OtherTermName`|
+| Definition          | Definition          | The definition of the term. <br><br/> **SOURCE:** <ul><li>Definition.Html - `/Term/Definition/DefinitionText` transformed to HTML <li> Definition.Text - `/Term/Definition/DefinitionText` with markup stripped |
 | DrugInfoSummaryLink | DrugInfoSummaryLink | The patient information link for the drug, if it exists.  |
 | NCIConceptId        | string              | The NCI Thesarus concept code for this term |
 | NCIConceptName      | string              | The NCI Thesarus concpet name for this term |
