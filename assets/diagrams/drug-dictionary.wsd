@@ -34,8 +34,8 @@ enum TermNameType {
 }
 
 class TermAlias {
-  type: TermNameType
-  name: string
+  Type: TermNameType
+  Name: string
 }
 
 enum DrugResourceType {

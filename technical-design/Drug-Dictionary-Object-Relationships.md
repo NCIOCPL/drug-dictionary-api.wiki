@@ -4,26 +4,34 @@
 
 ### IDrugResource
 
-Interface defining the common elements of a resource within the Drug Dictionary Elasticsearch/API. This covers the full terms as well as aliases because the user interface mixes the display of these two different things. (e.g. Expand shows the definitions of Full Terms, but also US Brand Names with a note that it is another name for the Generic name. Both link to the full definition)
+Interface defining the common elements of a resource within the Drug Dictionary Elasticsearch/API. This covers the full terms as well as aliases because the user interface mixes the display of these two different things. (e.g. Expand shows the definitions of Full Terms, but also US Brand Names with a note that it is another name for the Generic name. Both link to the full definition) In order for Elasticsearch to support our use cases we need to **denormalize the data**.
+
+
+In the tables below, the SOURCE defines the source in a Term document, which contains a `Term` element, using pseudo XPATH selectors.
+* DrugTerm resources represent the `/Term` element itself.
+* DrugAlias records are generated for EACH `/Term/OtherName` element within the Term document
+The following conventions 
+* `/Term/XXX` "selector" means the value should be the same for both the DrugTerm and DrugAlias records of that Term. 
+* `./OtherName/XXX` "selector" refers the the elements of that specific DrugAlias.
 
 >**_Indexing note:_** The Elasticsearch ID (`_id`) should be `TermId` in the case of a DrugTerm, and in the case of the DrugAliase, `TermId_<NUMBER>`, where NUMBER is some unique number within the collection of aliases for the DrugTerm. (The position of the alias in the array of aliases would be a good solution...)
 
 | Field Name    | Type          | Description                   |
 | ------------- | ------------- | ----------------------------- |
-| TermId        | long          | The CDR ID of the full term for a DrugTerm, or the full term this alias represents |
-| Name          | string        | The name of this resource as it should be displayed on the listing pages |
-| FirstLetter   | char          | The first letter of the term as would be used by the expand endpoint |
-| TermType      | DrugTermType  | The type of this resource, a FullTerm if DrugTerm, or Alias if DrugAlias |
-| TermNameType  | TermNameType  | The alias (synonym) type of the DrugAlias, or PreferredName if a DrugTerm |
+| TermId        | long          | The CDR ID of the full term for a DrugTerm, or the full term this alias represents <br> **SOURCE:** `/Term/@id` - Strip leading "CDR0*" and convert to long |
+| Name          | string        | The name of this resource as it should be displayed on the listing pages <br> **SOURCE:** `/Term/PreferredName` for DrugTerm and `./OtherName/OtherTermName` for DrugAlias |
+| FirstLetter   | char          | The first letter of the term as would be used by the expand endpoint <br> **SOURCE:** The first letter (a-z) of the value used for Name, or `#` if it is not a letter |
+| TermType      | DrugTermType  | The type of this resource. <br> **SOURCE:** `FullTerm` if DrugTerm, or `Alias` if DrugAlias |
+| TermNameType  | TermNameType  | The type of name for this resource. <br> **SOURCE:** `PreferredName` for DrugTerm; `./OtherName/OtherNameType` with spaces removed for DrugAlias. Acceptable values can be seen above in the TermNameType enumeration. |
+| PrettyUrlName | string        | The url fragment used in the full defintion URL of `/def/<PrettyUrlName>`. <br> **SOURCE:** `/Term/PreferredName` and processed using [Pretty Url Generation Rules](#pretty-url-generation-rules) |
 
 ### DrugTerm
 An actual drug definition and what should be displayed on a View Definition page. **Implements all the properties of IDrugResource.**
 | Field Name          | Type                | Description                   |
 | ------------------- | ------------------- | ----------------------------- |
-| PrettyUrlName       | string              | The url fragment used in the full defintion URL of `/def/<PrettyUrlName>` <TODO LINK TO RULES HERE> |
-| Aliases             | TermAlias[]         | An array of the aliases (synonyms) for this term |
-| Definition          | Definition          | The definition of the term |
-| DrugInfoSummaryLink | DrugInfoSummaryLink | The patient information link for the drug, if it exists |
+| Aliases             | TermAlias[]         | An array of the aliases (synonyms) for this term <br> **SOURCE:** A separate record for each `/Term/OtherName` record mapping to: <br> Alias.Type - `./OtherName/OtherNameType` with spaces removed. Acceptable values can be seen above in the TermNameType enumeration. <br> Alias.Name - `./OtherName/OtherTermName`|
+| Definition          | Definition          | The definition of the term. <br/> **SOURCE:** Definition.Html - `/Term/Definition/DefinitionText` transformed to HTML <br> Definition.Text - `/Term/Definition/DefinitionText` with markup stripped |
+| DrugInfoSummaryLink | DrugInfoSummaryLink | The patient information link for the drug, if it exists.  |
 | NCIConceptId        | string              | The NCI Thesarus concept code for this term |
 | NCIConceptName      | string              | The NCI Thesarus concpet name for this term |
 
@@ -35,3 +43,4 @@ This is not a full term record, but just an alias for a full term and is used in
 | PreferredName | string        | The name of the full term that this alias represents. (Used to display Other name for...)      |
 
 
+## Pretty Url Generation Rules
