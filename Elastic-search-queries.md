@@ -6,23 +6,23 @@ When expanding a letter, use the form:
 ```
 {
     "query": {
-        "term": { "first_letter": "m"}
-    }
-,"sort": ["expand_name"]
-, "size": 9999
-, "_source":  [ "e_term_name", "is_term_name", "expand_name", "e_definition","e_pretty_url_name"]
-}
-```
+        
 
-When expanding for the '#' character, use the form:
-```
-{
-    "query": {
-        "term": { "first_letter": "#"}
+        "bool":{
+            "must": [
+        {"term": { "first_letter": "a"}},     
+
+        {"bool": {
+            "should": [
+        {"term": { "type": "DrugTerm"}}     
+        ,{"term": { "term_name_type": "US brand name"}}     
+        ]
+        }}
+    ]
+  }
     }
-,"sort": ["expand_name"]
+,"sort": ["name"]
 , "size": 9999
-, "_source":  [ "e_term_name", "is_term_name", "expand_name", "e_definition","e_pretty_url_name"]
 }
 ```
 
@@ -31,77 +31,93 @@ use autosuggest type
 ## Contain
 ```
 {
-"query": {
-    "bool":{
-    "must": {  "match": {"autocomplete_name._autocomplete": "nanob"}},
-    "must_not": {   "prefix": {"autocomplete_name": "nanob"}}
-  }
-}
-,"sort": ["autocomplete_name"]
-, "_source": ["autocomplete_name", "a_term_id"]
-, "size": 10
-}
+    "query": {
+        "bool":{
+        "must": {  "match": {"name._autocomplete": "dox"}},
+        "must_not": {   "prefix": {"name": "dox"}}
+      }
+    }
+    ,"sort": ["name"]
+    , "size": 10
+    }
 ```
 ## Begin with
 API needs to make two separate queries in this order:
 if first query returns >= 10 results, the second query is not needed.
 if first query returns < 10 results, the second query's result is appended after first query's result. 
 ```
-{
-"query": {
-  "prefix": {"autocomplete_name": "nanob"}
-  }
-,"sort": ["autocomplete_name"]
-, "_source": ["autocomplete_name", "a_term_id"]
-, "size": 10
-}
 
 {
-"query": {
-    "bool":{
-    "must": {  "match": {"autocomplete_name._autocomplete": "nanob"}},
-    "must_not": {   "prefix": {"autocomplete_name": "nanob"}}
-  }
-}
-,"sort": ["autocomplete_name"]
-, "_source": ["autocomplete_name", "a_term_id"]
-, "size": 10
-}
-```
+    "query": {
+      "prefix": {"name": "dox"}
+      }
+    ,"sort": ["name"]
+    , "size": 10
+    }
+    
+    {
+        "query": {
+            "bool":{
+            "must": {  "match": {"name._autocomplete": "dox"}},
+            "must_not": {   "prefix": {"name": "dox"}}
+          }
+        }
+        ,"sort": ["name"]
+        , "size": 10
+        }```
 
 # 3. search
 ## Begin with
 ```
 {
-"query": {
-    "bool": {
-      "should":[
-     {"prefix": {"term_name": "interleukin"}},
-     {"prefix": {"alias.name": "interleukin"}}
-      ]
-    }
-  }
-,"sort":["term_name"]
-, "_source": [ "term_name", "alias",  "definition","pretty_url_name", "related_resources"]
-, "size": 9999
-}
-```
+    "query":  { 
+     "bool": {  
+         "should": [
+             { "bool": {
+                 "must":[{"prefix": {"name": "kad"}},
+                         {"term": {"type": "DrugTerm"}}
+                 ]
+                 }},
+ 
+             {
+                    "nested" : {
+                        "path" : "aliases",
+                        "query" : {
+                            "prefix": {"aliases.name": "kad"}
+                        }
+                    }
+              }
+ ]
+ }},
+"sort": "name"
+,"_source": ["name"]
+ }
+
 ## Contain
 ```
 {
-"query": {
-
-    "bool": {
-      "should":[
-     {"match": {"term_name._contain": "interleukin"}},
-     {"match": {"alias.name._contain": "interleukin"}}
-      ]
-    }
-  }
-,"sort":["term_name"]
-, "_source": [ "term_name", "alias",  "definition","pretty_url_name", "related_resources"]
-, "size": 9999
-}
+    "query":  { 
+     "bool": {  
+         "should": [
+             { "bool": {
+                 "must":[{"match": {"name._contain": "dox"}},
+                         {"term": {"type": "DrugTerm"}}
+                 ]
+                 }},
+ 
+             {
+                    "nested" : {
+                        "path" : "aliases",
+                        "query" : {
+                            "match": {"aliases.name._contain": "dox"}
+                        }
+                    }
+              }
+ ]
+ }},
+ "sort": "name"
+ ,"_source": ["name"]
+ }
 ```
 
 # 4. Get (specific match)
@@ -116,12 +132,7 @@ Get http request
 ``` 
 
 # 6. Get Count
-Gets the total number of glossary terms matching the criteria, substituting
-1. `{dictionary}`, the name of the desired dictionary.
-2. `{language}`, the two digit language code.
-3. `{audience}`, either "patient" or "healthprofessional".
 
-This uses _count API instead of _search API 
 ```
-drugv1/terms/_count
+
 ```
