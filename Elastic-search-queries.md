@@ -64,7 +64,8 @@ if first query returns < 10 results, the second query's result is appended after
         }
         ,"sort": ["name"]
         , "size": 10
-        }```
+        }
+```
 
 # 3. search
 ## Begin with
