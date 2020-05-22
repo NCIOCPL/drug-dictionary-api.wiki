@@ -58,7 +58,7 @@ if first query returns < 10 results, the second query's result is appended after
     {
         "query": {
             "bool":{
-            "must": {  "match": {"name._autocomplete": "dox"}},
+            "must": {  "match_phrase": {"name._autocomplete": "dox"}},
             "must_not": {   "prefix": {"name": "dox"}}
           }
         }
