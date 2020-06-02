@@ -3,27 +3,23 @@
 use expand type
 
 When expanding a letter, use the form:
-```
+```   
 {
-    "query": {
-        
+                "query": {
+                    "bool":{
+                        "must": [
+                    {"term": { "first_letter": "a"}},     
+                    {  "terms": {"type": ["DrugAlias", "DrugTerm" ]}},
+                    {  "terms": {"term_name_type": ["PreferredName",  "USbrandname"]}}
+                    
+                ],
+                "must_not": {  "terms": {"term_name_type": []}}
+              }
+                }
+            ,"sort": ["name"]
+            , "size": 9999
+            }
 
-        "bool":{
-            "must": [
-        {"term": { "first_letter": "a"}},     
-
-        {"bool": {
-            "should": [
-        {"term": { "type": "DrugTerm"}}     
-        ,{"term": { "term_name_type": "US brand name"}}     
-        ]
-        }}
-    ]
-  }
-    }
-,"sort": ["name"]
-, "size": 9999
-}
 ```
 
 # 2. auto suggest
@@ -33,9 +29,16 @@ use autosuggest type
 {
     "query": {
         "bool":{
-        "must": {  "match_phrase": {"name._autocomplete": "dox"}},
-        "must_not": {   "prefix": {"name": "dox"}}
-      }
+        "must": [
+            {  "match_phrase": {"name._autocomplete": "dox"}},
+            {  "terms": {"type": ["DrugAlias", "DrugTerm" ]}},
+            {  "terms": {"term_name_type": ["PreferredName", "Synonym", "USbrandname", "Codename", "Chemicalstructurename","Abbreviation","Foreignbrandname","CASRegistryname","NSCnumber", "Lexicalvariant"]}}
+        
+        ],
+        "must_not": [{   "prefix": {"name": "dox"}},
+            {  "terms": {"term_name_type": []}}
+                ]
+              }
     }
     ,"sort": ["name"]
     , "size": 10
@@ -46,25 +49,38 @@ API needs to make two separate queries in this order:
 if first query returns >= 10 results, the second query is not needed.
 if first query returns < 10 results, the second query's result is appended after first query's result. 
 ```
-
-{
-    "query": {
-      "prefix": {"name": "dox"}
-      }
-    ,"sort": ["name"]
-    , "size": 10
-    }
-    
-    {
+       {
         "query": {
             "bool":{
-            "must": {  "match_phrase": {"name._autocomplete": "dox"}},
-            "must_not": {   "prefix": {"name": "dox"}}
+                "must": [
+          {"prefix": {"name": "dox"}},
+          {  "terms": {"type": ["DrugAlias", "DrugTerm" ]}},
+          {  "terms": {"term_name_type": ["PreferredName", "Synonym", "USbrandname", "Codename", "Chemicalstructurename","Abbreviation","Foreignbrandname","CASRegistryname","NSCnumber", "Lexicalvariant"]}}
+                ],
+                "must_not": {  "terms": {"term_name_type": []}}
+           }
           }
-        }
         ,"sort": ["name"]
         , "size": 10
         }
+        
+        {
+            "query": {
+                "bool":{
+                "must": [
+                    {  "match_phrase": {"name._autocomplete": "dox"}},
+                    {  "terms": {"type": ["DrugAlias", "DrugTerm" ]}},
+                    {  "terms": {"term_name_type": ["PreferredName", "Synonym", "USbrandname", "Codename", "Chemicalstructurename","Abbreviation","Foreignbrandname","CASRegistryname","NSCnumber", "Lexicalvariant"]}}         
+                
+                ],
+                "must_not": [{   "prefix": {"name": "dox"}},
+                    {  "terms": {"term_name_type": []}}
+                        ]
+                      }
+            }
+            ,"sort": ["name"]
+            , "size": 10
+            }
 ```
 
 # 3. search
@@ -130,7 +146,21 @@ GET /drugv1/terms/37860
 # 5. getAll
 Get http request
 ```
-/drugv1/terms/_search?size=9999&pretty
+           {
+                "query": {
+                    "bool":{
+                        "must": [
+                    {  "terms": {"type": ["DrugAlias", "DrugTerm" ]}},
+                    {  "terms": {"term_name_type": ["PreferredName", "Synonym", "USbrandname", "Codename", "Chemicalstructurename","Abbreviation","Foreignbrandname","CASRegistryname","NSCnumber", "Lexicalvariant"]}} 
+                    ]
+                    }}
+                ],
+                "must_not": {  "terms": {"term_name_type": []}}
+              }
+                }
+            ,"sort": ["name"]
+            , "size": 9999
+            }
 ``` 
 
 # 6. Get Count
