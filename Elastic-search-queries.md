@@ -173,3 +173,20 @@ Get http request
         }
     }
 ```
+
+# 7. Get By Pretty URL Name
+```
+    POST /drugv1/terms/_search
+    {
+        "query": {
+    	    "bool": {
+                "must": [
+                    { "term": { "pretty_url_name": "iodinated-contrast-agent" } },
+                    { "term": { "type": "DrugTerm"} }
+                ]
+    	    }
+    	}
+    ,"sort": ["name"]
+    , "from": 0
+    }
+```
