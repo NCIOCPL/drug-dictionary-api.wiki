@@ -166,5 +166,10 @@ Get http request
 # 6. Get Count
 
 ```
-
+        GET /drugv1/terms/_count
+        {
+            "query": {
+                "term": {"type": "DrugTerm" }
+            }
+         }
 ```
