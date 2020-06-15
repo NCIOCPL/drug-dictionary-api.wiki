@@ -110,10 +110,3 @@ Retrieves a portion of the overall set of drug definitions that match a specific
 | from                  | int                 | Query      | The offset into the overall set to use for the first record. Default: 0 |
 | requestedFields       | string[]            | Query      | The fields to be populated with this response. Default:  |
 
-### Count
-Gets the total number of DrugTerms contained in the system.
-* **URL Pattern:** `count`
-* **Return Type:** int
-
-#### Parameters
-_NONE_
