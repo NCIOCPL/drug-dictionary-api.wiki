@@ -45,9 +45,6 @@ use autosuggest type
     }
 ```
 ## Begin with
-API needs to make two separate queries in this order:
-if first query returns >= 10 results, the second query is not needed.
-if first query returns < 10 results, the second query's result is appended after first query's result. 
 ```
        {
         "query": {
@@ -63,24 +60,6 @@ if first query returns < 10 results, the second query's result is appended after
         ,"sort": ["name"]
         , "size": 10
         }
-        
-        {
-            "query": {
-                "bool":{
-                "must": [
-                    {  "match_phrase": {"name._autocomplete": "dox"}},
-                    {  "terms": {"type": ["DrugAlias", "DrugTerm" ]}},
-                    {  "terms": {"term_name_type": ["PreferredName", "Synonym", "USbrandname", "Codename", "Chemicalstructurename","Abbreviation","Foreignbrandname","CASRegistryname","NSCnumber", "Lexicalvariant"]}}         
-                
-                ],
-                "must_not": [{   "prefix": {"name": "dox"}},
-                    {  "terms": {"term_name_type": []}}
-                        ]
-                      }
-            }
-            ,"sort": ["name"]
-            , "size": 10
-            }
 ```
 
 # 3. search
