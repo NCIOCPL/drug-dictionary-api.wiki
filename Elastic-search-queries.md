@@ -31,6 +31,7 @@ use autosuggest type
         "bool":{
         "must": [
             {  "match_phrase": {"name._autocomplete": "dox"}},
+            {  "match": {"name._contain": "dox" } },
             {  "terms": {"type": ["DrugAlias", "DrugTerm" ]}},
             {  "terms": {"term_name_type": ["PreferredName", "Synonym", "USbrandname", "Codename", "Chemicalstructurename","Abbreviation","Foreignbrandname","CASRegistryname","NSCnumber", "Lexicalvariant"]}}
         
