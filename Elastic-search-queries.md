@@ -120,7 +120,7 @@ use autosuggest type
 
 # 4. Get (specific match)
 ```
-GET /drugv1/terms/37860
+GET /drugv1/37860
 ```
 
 # 5. getAll
@@ -146,7 +146,7 @@ Get http request
 # 6. Get Count
 
 ```
-    GET /drugv1/terms/_count
+    GET /drugv1/_count
     {
         "query": {
             "term": {"type": "DrugTerm" }
@@ -156,7 +156,7 @@ Get http request
 
 # 7. Get By Pretty URL Name
 ```
-    POST /drugv1/terms/_search
+    POST /drugv1/_search
     {
         "query": {
     	    "bool": {
